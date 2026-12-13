@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>拾光淬煉 TIME & TEMPER</title>
+  <meta name="description" content="拾光淬煉 TIME & TEMPER 一頁式品牌形象網站，整合品牌故事、五款招牌飲品、品牌影片、包裝設計、會員禮遇與門市資訊。" />
+  <style>
+    :root{
+      --bg:#090909;
+      --panel:#121214;
+      --panel-2:#18181b;
+      --line:rgba(210,170,104,.28);
+      --gold:#d1aa69;
+      --gold-2:#e7c489;
+      --ivory:#efe4d0;
+      --text:#f7f0e6;
+      --muted:#bca98a;
+      --shadow:0 18px 40px rgba(0,0,0,.35);
+      --radius:24px;
+      --max:1280px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0; background:radial-gradient(circle at top, rgba(209,170,105,.08), transparent 26%), linear-gradient(180deg, #0b0b0d 0%, #101012 50%, #0b0b0d 100%);
+      color:var(--text); font-family:"Noto Serif TC","PingFang TC","Microsoft JhengHei",serif; line-height:1.7;
+    }
+    a{color:inherit; text-decoration:none}
+    img,video{max-width:100%; display:block}
+    .container{width:min(var(--max), calc(100% - 32px)); margin:0 auto}
+    .nav-wrap{position:sticky; top:0; z-index:50; backdrop-filter: blur(16px); background:rgba(9,9,9,.72); border-bottom:1px solid rgba(209,170,105,.12)}
+    nav{display:flex; align-items:center; justify-content:space-between; gap:18px; padding:12px 0}
+    .brand-mini{display:flex; align-items:center; gap:14px}
+    .brand-mini img{width:56px; height:56px; object-fit:cover; border-radius:14px; box-shadow:var(--shadow)}
+    .brand-mini .tt{font-size:1.05rem; letter-spacing:.08em}
+    .brand-mini .sub{font-size:.8rem; color:var(--muted); letter-spacing:.2em}
+    .nav-links{display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:flex-end}
+    .nav-links a{padding:9px 14px; border-radius:999px; color:var(--muted); font-size:.94rem; transition:.25s}
+    .nav-links a:hover{color:var(--text); background:rgba(209,170,105,.08)}
+    .cta-nav{background:linear-gradient(180deg,var(--gold-2),var(--gold)); color:#26190b!important; font-weight:700; box-shadow:0 8px 20px rgba(209,170,105,.18)}
+    .hero{padding:36px 0 24px}
+    .hero-grid{display:grid; grid-template-columns:1.05fr .95fr; gap:24px; align-items:stretch}
+    .hero-panel{position:relative; overflow:hidden; border-radius:32px; border:1px solid var(--line); background:#111; box-shadow:var(--shadow); min-height:640px}
+    .hero-panel::before{content:""; position:absolute; inset:0; background:linear-gradient(90deg, rgba(4,4,4,.86) 0%, rgba(4,4,4,.58) 46%, rgba(4,4,4,.2) 100%); z-index:1}
+    .hero-panel > img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
+    .hero-copy{position:relative; z-index:2; padding:58px; max-width:650px}
+    .eyebrow{display:inline-flex; align-items:center; gap:10px; padding:8px 14px; border:1px solid var(--line); border-radius:999px; background:rgba(0,0,0,.25); color:var(--gold-2); letter-spacing:.16em; text-transform:uppercase; font-size:.76rem}
+    h1{margin:18px 0 10px; font-size:clamp(2.4rem, 5vw, 4.5rem); line-height:1.12; letter-spacing:.08em; color:var(--gold-2)}
+    .en-title{font-size:clamp(1rem, 1.6vw, 1.35rem); letter-spacing:.36em; color:var(--ivory)}
+    .hero-copy p{font-size:1.08rem; color:#e5d5bc; max-width:560px}
+    .hero-actions{display:flex; flex-wrap:wrap; gap:14px; margin-top:26px}
+    .btn{display:inline-flex; align-items:center; justify-content:center; gap:10px; padding:14px 22px; border-radius:999px; border:1px solid var(--line); background:transparent; color:var(--ivory); transition:.28s; font-weight:700; min-width:160px}
+    .btn:hover{transform:translateY(-2px); background:rgba(209,170,105,.08)}
+    .btn.gold{background:linear-gradient(180deg,var(--gold-2),var(--gold)); color:#251608; border:none}
+    .hero-note{margin-top:18px; color:var(--muted); font-size:.95rem}
+    .side-card{display:grid; grid-template-rows:auto auto 1fr; gap:18px; padding:24px; background:linear-gradient(180deg,#141416 0%, #111214 100%);}
+    .glass-card{border:1px solid var(--line); border-radius:24px; overflow:hidden; background:rgba(255,255,255,.02)}
+    .glass-card img{height:220px; width:100%; object-fit:cover}
+    .glass-card .pad{padding:18px}
+    .glass-card h3{margin:0 0 8px; font-size:1.14rem; color:var(--gold-2)}
+    .stat-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:12px}
+    .stat{padding:18px 14px; border-radius:20px; border:1px solid var(--line); background:rgba(255,255,255,.018); text-align:center}
+    .stat strong{display:block; color:var(--gold-2); font-size:1.6rem}
+    section{padding:34px 0}
+    .section-header{display:flex; justify-content:space-between; align-items:end; gap:16px; margin-bottom:20px}
+    .section-header h2{margin:0; font-size:clamp(1.8rem, 3vw, 2.65rem); color:var(--gold-2); letter-spacing:.08em}
+    .section-header p{margin:8px 0 0; color:var(--muted); max-width:720px}
+    .kicker{color:var(--gold-2); letter-spacing:.28em; text-transform:uppercase; font-size:.78rem}
+    .story{display:grid; grid-template-columns:1fr 1fr; gap:24px}
+    .panel{border:1px solid var(--line); background:linear-gradient(180deg,#121214 0%,#16161a 100%); border-radius:28px; box-shadow:var(--shadow)}
+    .story .panel{overflow:hidden}
+    .story img{height:100%; width:100%; object-fit:cover}
+    .story .copy{padding:30px}
+    .story .copy h3{margin:6px 0 14px; font-size:1.5rem; color:var(--ivory)}
+    .quote{padding:16px 18px; border-left:3px solid var(--gold); background:rgba(209,170,105,.05); color:#ecdcc2; border-radius:0 18px 18px 0; margin:18px 0}
+    .category-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:18px}
+    .cat{padding:22px; border-radius:24px; border:1px solid var(--line); background:linear-gradient(180deg,rgba(209,170,105,.05),rgba(255,255,255,.015)); min-height:220px; display:flex; flex-direction:column; justify-content:flex-end; position:relative; overflow:hidden}
+    .cat::after{content:""; position:absolute; inset:0; background:radial-gradient(circle at top right, rgba(209,170,105,.16), transparent 30%); pointer-events:none}
+    .cat h3{margin:0; color:var(--gold-2)}
+    .cat small{color:var(--muted); letter-spacing:.12em}
+    .cat p{margin:10px 0 0; color:#eadcc6}
+    .signature-grid{display:grid; grid-template-columns:repeat(5,1fr); gap:16px}
+    .drink-card{overflow:hidden}
+    .drink-card .thumb{height:170px; background:#000}
+    .drink-card .thumb img{height:100%; width:100%; object-fit:cover}
+    .drink-card .body{padding:18px}
+    .drink-card h4{margin:0 0 4px; color:var(--gold-2); font-size:1.08rem}
+    .drink-card .en{font-size:.85rem; color:var(--muted); margin-bottom:8px}
+    .reason{display:inline-block; margin-top:12px; padding:8px 12px; border-radius:999px; background:rgba(209,170,105,.08); color:#edd7b2; font-size:.82rem; border:1px solid rgba(209,170,105,.2)}
+    .media-layout{display:grid; grid-template-columns:1.2fr .8fr; gap:24px}
+    .video-box{overflow:hidden}
+    .video-box video{border-radius:26px; width:100%; aspect-ratio:16/9; background:#000}
+    .audio-wrap{display:flex; flex-direction:column; gap:14px; padding:24px}
+    audio{width:100%; filter: sepia(.7) saturate(.75) hue-rotate(-15deg) brightness(.95)}
+    .gallery-2{display:grid; grid-template-columns:repeat(2,1fr); gap:22px}
+    .image-card{overflow:hidden}
+    .image-card img{width:100%; height:100%; object-fit:cover}
+    .image-card .cap{padding:16px 18px; color:var(--muted); border-top:1px solid var(--line)}
+    .membership-grid{display:grid; grid-template-columns:1.1fr .9fr; gap:24px}
+    .benefits{padding:24px}
+    .benefits ul{margin:14px 0 0; padding-left:20px; color:#e7d7bf}
+    .benefits li{margin:10px 0}
+    .reward-list{display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin-top:18px}
+    .reward-item{padding:14px 16px; border-radius:18px; background:rgba(255,255,255,.02); border:1px solid var(--line)}
+    .reward-item strong{color:var(--gold-2)}
+    .order-grid{display:grid; grid-template-columns:1fr 1fr; gap:24px}
+    .cta-box{padding:28px}
+    .cta-box h3{margin:0 0 10px; color:var(--gold-2); font-size:1.4rem}
+    .cta-box .line{display:flex; gap:12px; margin:10px 0; color:#e9dcc8}
+    .cta-box .muted{color:var(--muted)}
+    footer{padding:40px 0 56px; color:var(--muted)}
+    .footer-card{padding:22px 24px; display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap}
+    .mini-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+    .mini-card{overflow:hidden}
+    .mini-card img{height:180px; width:100%; object-fit:cover}
+    .mini-card .body{padding:14px 16px}
+    .mini-card h4{margin:0 0 4px; color:var(--gold-2)}
+    @media (max-width: 1100px){
+      .hero-grid,.story,.category-grid,.signature-grid,.media-layout,.gallery-2,.membership-grid,.order-grid,.mini-grid{grid-template-columns:1fr 1fr}
+      .hero-panel{min-height:560px}
+      .signature-grid{grid-template-columns:repeat(2,1fr)}
+      .category-grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width: 760px){
+      .nav-links{display:none}
+      .hero-grid,.story,.category-grid,.signature-grid,.media-layout,.gallery-2,.membership-grid,.order-grid,.mini-grid,.story,.category-grid,.reward-list,.stat-grid{grid-template-columns:1fr}
+      .hero-copy{padding:34px 24px}
+      .hero-panel{min-height:540px}
+      .side-card{padding:18px}
+      .section-header{display:block}
+      .container{width:min(var(--max), calc(100% - 20px))}
+      h1{font-size:2.45rem}
+      .hero-actions .btn{width:100%}
+    }
+  
+.menu-toggle,.mobile-bar{display:none} section,header{scroll-margin-top:90px} figure{margin:0} img{max-width:100%} .image-card img{height:auto} .reason{border:0;background:none;padding:0;border-radius:0} .btn:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid #e7c489;outline-offset:4px}
+@media(max-width:760px){
+body{font-size:16px;padding-bottom:calc(76px + env(safe-area-inset-bottom));overflow-wrap:anywhere} .container{width:calc(100% - 32px)} nav{padding:9px 0;position:relative} .brand-mini img{width:48px;height:48px} .brand-mini{gap:9px} .menu-toggle{display:block;background:transparent;color:var(--gold-2);border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;min-height:44px} .nav-links.open{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;background:#151416;border:1px solid var(--line);border-radius:16px;padding:10px;max-height:70vh;overflow:auto;box-shadow:var(--shadow)} .nav-links a{min-height:44px;padding:10px 16px} .hero{padding:16px 0} .hero-panel{min-height:500px;border-radius:22px} .hero-panel::before{background:linear-gradient(0deg,rgba(0,0,0,.94),rgba(0,0,0,.62) 65%,rgba(0,0,0,.25))} .hero-copy{padding:32px 22px} .hero-copy p{font-size:1rem} .hero-grid,.story,.media-layout,.membership-grid,.order-grid,.gallery-2{gap:16px} section{padding:26px 0} .section-header h2{font-size:1.75rem} .section-header p{font-size:.96rem} .story .copy,.benefits,.cta-box,.audio-wrap{padding:20px} .stat-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px} .stat{padding:10px 4px;font-size:.75rem} .stat strong{font-size:1.2rem} .signature-grid{grid-template-columns:1fr} .drink-card .thumb{height:240px} .reward-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px} .reward-item{padding:12px;font-size:.9rem} .mobile-bar{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:60;gap:8px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#101012;border-top:1px solid var(--line)} .mobile-bar a{flex:1;min-width:0;padding:11px 5px;min-height:44px;font-size:.9rem} .footer-card{padding:18px} .cta-box .line{flex-wrap:wrap} .video-box{padding:8px!important} .video-box video{border-radius:16px} }
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto} *{transition:none!important}}
+</style>
+</head>
+<body>
+  <div class="nav-wrap">
+    <div class="container">
+      <nav>
+        <a class="brand-mini" href="#hero">
+          <img src="images/image_001.jpg" alt="拾光淬煉 Logo" />
+          <div>
+            <div class="tt">拾光淬煉</div>
+            <div class="sub">TIME & TEMPER</div>
+          </div>
+        </a>
+        <button class="menu-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="開啟導覽選單">☰ 選單</button><div class="nav-links" id="nav-links">
+          <a href="#story">品牌故事</a>
+          <a href="#products">產品分類</a>
+          <a href="#signature">人氣商品</a>
+          <a href="#film">品牌影片</a>
+          <a href="#membership">會員禮遇</a>
+          <a href="#contact">門市資訊</a>
+          <a href="#order" class="cta-nav">立即訂購</a>
+        </div>
+      </nav>
+    </div>
+  </div>
+
+  <header class="hero" id="hero">
+    <div class="container hero-grid">
+      <div class="hero-panel">
+        <img src="images/image_002.jpg" alt="拾光淬煉五款招牌飲品" />
+        <div class="hero-copy">
+          <span class="eyebrow">Luxury Coffee Salon</span>
+          <h1>拾光淬煉</h1>
+          <div class="en-title">TIME & TEMPER</div>
+          <p>在流逝的日常裡，為自己拾起三分鐘的微光。以黑金精品美學、精品咖啡工藝與生活儀式感，淬煉出屬於都會日常的溫柔奢華。</p>
+          <div class="hero-actions">
+            <a class="btn gold" href="#film">播放品牌影片</a>
+            <a class="btn" href="#signature">探索五款招牌</a>
+          </div>
+          <div class="hero-note">Roasting with Time, Tempering the Everyday.</div>
+        </div>
+      </div>
+      <div class="panel side-card">
+        <div class="glass-card">
+          <img src="images/image_003.jpg" alt="拾光淬煉精品包裝" />
+          <div class="pad">
+            <h3>黑金精品風格整合</h3>
+            <p>整合品牌 Logo、飲品、包裝、會員禮遇與廣告影片，完整呈現拾光淬煉的西方美學與高級療癒感。</p>
+          </div>
+        </div>
+        <div class="stat-grid">
+          <div class="stat"><strong>5</strong>招牌單品</div>
+          <div class="stat"><strong>108s</strong>品牌廣告</div>
+          <div class="stat"><strong>7</strong>會員兌換層級</div>
+        </div>
+        <div class="glass-card">
+          <div class="pad">
+            <h3>網站整合內容</h3>
+            <p>品牌故事、產品分類、人氣商品、會員制度、周邊贈禮、包裝設計、門市資訊與訂購導引，一頁完整展示。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="story">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="kicker">Our Story</div>
+          <h2>品牌故事</h2>
+          <p>以時間為靈感，將精品咖啡、職人工藝與生活儀式感交織成一種值得被珍藏的日常風景。</p>
+        </div>
+      </div>
+      <div class="story">
+        <div class="panel"><img src="images/image_004.webp" alt="店內生活風格情境" /></div>
+        <div class="panel copy">
+          <div class="kicker">The Art of Slow Living</div>
+          <h3>讓時間慢下來，讓風味慢慢綻放</h3>
+          <p>「拾光淬煉」不只是一間咖啡店，更是一種生活提案。從一杯冷萃、一壺手沖，到一份帶得走的禮遇，我們相信真正動人的風味，都值得被時間細細淬煉。</p>
+          <div class="quote">「以時間淬煉風味，以微光收藏日常。」</div>
+          <p>在黑金光影與暖木質感之間，拾光淬煉希望為都會 OL、貴婦與年輕新貴，保留一個能安放心情、品味生活、享受片刻寧靜的精品沙龍空間。</p>
+          <a class="btn" href="#order">預約門市取餐</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="products">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="kicker">Products</div>
+          <h2>產品分類</h2>
+          <p>以四大系列勾勒不同的風味情緒，從時間沉澱的冷萃，到花果氣泡與精品手沖，每一杯都保有獨特個性。</p>
+        </div>
+      </div>
+      <div class="category-grid">
+        <article class="cat panel"><small>Cold Brew Collection</small><h3>時光冷萃系列</h3><p>低溫淬煉後的醇厚與純粹，適合喜歡沉穩風味與視覺儀式感的你。</p></article>
+        <article class="cat panel"><small>Botanical Sparkling</small><h3>花果氣泡特調</h3><p>花香、果韻與氣泡層次交織，輕盈、迷人且富有戲劇感。</p></article>
+        <article class="cat panel"><small>Oriental Tea Blend</small><h3>東方茶韻系列</h3><p>以桂花、烏龍與奶蓋堆疊茶韻，傳遞東方優雅與創新感。</p></article>
+        <article class="cat panel"><small>Artisan Coffee</small><h3>精品職人咖啡</h3><p>從瑰夏手沖到絲絨拿鐵，將職人手感與咖啡香氣化為日常陪伴。</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="signature">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="kicker">Signature Selection</div>
+          <h2>五款人氣商品</h2>
+          <p>以代表性的五款風味，完整展現拾光淬煉的精品精神、感官戲劇性與生活美學。</p>
+        </div>
+      </div>
+      <div class="signature-grid">
+        <article class="panel drink-card">
+          <div class="thumb"><img src="images/image_005.jpg" alt="金箔流沙冷萃" style="object-position:0% 50%"></div>
+          <div class="body"><h4>金箔流沙・冷萃</h4><div class="en">Gold Leaf Hourglass Cold Brew</div><p>24K 可食用金箔與晶透冰球，在冷萃之中緩緩流動，奢華感與記憶點最強。</p><span class="reason">視覺儀式感代表作</span></div>
+        </article>
+        <article class="panel drink-card">
+          <div class="thumb"><img src="images/image_006.jpg" alt="玫瑰煙燻荔枝氣泡" style="object-position:30% 50%"></div>
+          <div class="body"><h4>玫瑰煙燻荔枝氣泡</h4><div class="en">Smoked Rose & Lychee Fizz</div><p>煙燻與花果香層次鮮明，最能傳遞品牌的浪漫感與戲劇性。</p><span class="reason">感官層次最豐富</span></div>
+        </article>
+        <article class="panel drink-card">
+          <div class="thumb"><img src="images/image_007.jpg" alt="桂花烏龍烤奶蓋" style="object-position:68% 50%"></div>
+          <div class="body"><h4>桂花烏龍烤奶蓋</h4><div class="en">Caramelized Osmanthus Oolong</div><p>東方茶韻結合炙燒奶蓋，兼具熟悉感與創新性，適合廣泛客群。</p><span class="reason">茶與奶香的優雅平衡</span></div>
+        </article>
+        <article class="panel drink-card">
+          <div class="thumb"><img src="images/image_008.jpg" alt="雲端瑰夏手沖" style="object-position:47% 100%"></div>
+          <div class="body"><h4>雲端瑰夏・手沖</h4><div class="en">Panama Geisha Pour-Over</div><p>以精品豆香與手沖儀式，呈現品牌最純粹的風味核心與職人精神。</p><span class="reason">品牌風味核心</span></div>
+        </article>
+        <article class="panel drink-card">
+          <div class="thumb"><img src="images/image_009.jpg" alt="琥珀絲絨拿鐵" style="object-position:99% 100%"></div>
+          <div class="body"><h4>琥珀絲絨拿鐵</h4><div class="en">Velvet Amber Latte</div><p>溫潤奶香與細緻拉花，成為最能日常陪伴、最具療癒感的經典選擇。</p><span class="reason">最溫柔的日常代表</span></div>
+        </article>
+      </div>
+      <div style="margin-top:22px" class="panel image-card">
+        <img src="images/image_010.webp" alt="五款招牌飲品展板" />
+        <div class="cap">五款招牌飲品展板，整合品牌核心風味與陳列美學。</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="film">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="kicker">Brand Film</div>
+          <h2>品牌形象影片</h2>
+          <p>整合五款招牌單品、OL 與貴婦生活情境、咖啡拉花動畫、包裝設計與會員贈禮，延續黑金精品與西方沙龍美學。</p>
+        </div>
+      </div>
+      <div class="media-layout">
+        <div class="panel video-box" style="padding:18px;">
+          <video controls playsinline preload="metadata" poster="images/image_011.jpg">
+            <source src="videos/video_001.mp4" type="video/mp4" />
+            您的瀏覽器不支援影片播放。
+          </video>
+        </div>
+        <div class="panel audio-wrap">
+          <div>
+            <div class="kicker">Original Music</div>
+            <h3 style="margin:6px 0 10px; color:var(--gold-2)">《拾光午後・Golden Afternoon》</h3>
+            <p>原創旋律以木吉他、爵士鋼琴、低音貝斯與輕打擊樂編成，營造輕奢且療癒的精品咖啡館氛圍。</p>
+          </div>
+          <audio controls preload="none">
+            <source src="audio/audio_001.mp3" type="audio/mpeg" />
+          </audio>
+          <div class="quote">影片重點：五款招牌飲品特寫、生活情境、拉花動畫、精品飲料杯與提袋、最新會員點數兌換內容、品牌 Logo 與門市資訊。</div>
+          <a class="btn gold" href="#film" onclick="const a=document.createElement('a');a.href=document.querySelector('video source').src;a.download='Time_and_Temper.mp4';a.click();return false;">下載影片 MP4</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="design">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="kicker">Packaging & Identity</div>
+          <h2>品牌包裝與視覺設計</h2>
+          <p>飲料杯、提袋、貼紙、集點卡與周邊包裝，皆以曜石黑、香檳金與暖象牙白統一視覺語言，呈現精品感與收藏價值。</p>
+        </div>
+      </div>
+      <div class="gallery-2">
+        <figure class="panel image-card">
+          <img src="images/image_012.webp" alt="飲料杯、提袋與貼紙包裝 mockup" />
+          <figcaption class="cap">飲料杯、提袋與貼紙設計概念，延續黑金精品與西方美學。</figcaption>
+        </figure>
+        <figure class="panel image-card">
+          <img src="images/image_013.webp" alt="拾光淬煉集點卡" />
+          <figcaption class="cap">會員集點卡，延續沙漏 Logo、細金線與慢生活風格。</figcaption>
+        </figure>
+      </div>
+      <div style="margin-top:22px" class="mini-grid">
+        <article class="panel mini-card"><img src="images/image_014.jpg" alt="DM 與商品展開頁"><div class="body"><h4>品牌 DM 版型</h4><p>高級感黑金摺頁，適合產品介紹與門市展示。</p></div></article>
+        <article class="panel mini-card"><img src="images/image_015.jpg" alt="精品外帶包裝"><div class="body"><h4>精品包材應用</h4><p>將包裝延伸成社群可拍、可收藏的品牌視覺。</p></div></article>
+        <article class="panel mini-card"><img src="images/image_016.jpg" alt="Logo 應用"><div class="body"><h4>Logo 識別核心</h4><p>以沙漏 × 手沖濾杯意象，承載時間與工藝的品牌精神。</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="membership">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="kicker">Membership</div>
+          <h2>會員禮遇與常客回饋</h2>
+          <p>以點數制度、生日禮與常客限定周邊，提升回購意願，同時維持拾光淬煉的高級品牌形象。</p>
+        </div>
+      </div>
+      <div class="membership-grid">
+        <div class="panel image-card">
+          <img src="images/image_017.webp" alt="會員集點兌換禮遇海報" />
+          <div class="cap">最新會員集點兌換內容：10、15、20、30、50、80、100 點禮遇完整展示。</div>
+        </div>
+        <div class="panel benefits">
+          <div class="kicker">Loyalty Rewards</div>
+          <h3 style="margin:6px 0 10px; color:var(--gold-2)">常客限定・專屬回饋</h3>
+          <p>不以過度折扣為主，而是透過點數兌換、會員升等禮與典藏贈禮，讓回購轉化成一種被收藏的美好習慣。</p>
+          <div class="reward-list">
+            <div class="reward-item"><strong>10 點</strong><br>琥珀絲絨拿鐵乙杯</div>
+            <div class="reward-item"><strong>15 點</strong><br>品牌限定杯墊組</div>
+            <div class="reward-item"><strong>20 點</strong><br>五款招牌飲品任選乙杯</div>
+            <div class="reward-item"><strong>30 點</strong><br>品牌精品馬克杯</div>
+            <div class="reward-item"><strong>50 點</strong><br>品牌限定香氛蠟燭</div>
+            <div class="reward-item"><strong>80 點</strong><br>品牌專屬保溫瓶</div>
+            <div class="reward-item" style="grid-column:1 / -1"><strong>100 點</strong><br>精品會員典藏禮盒</div>
+          </div>
+          <ul>
+            <li>會員生日禮：依等級享有飲品、甜點或雙人下午茶禮遇。</li>
+            <li>每週指定會員日可享點數加倍，提升回訪頻率。</li>
+            <li>常客周邊贈禮：馬克杯、香氛蠟燭、保溫瓶、典藏禮盒。</li>
+          </ul>
+          <a class="btn" href="#order">立即加入會員</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gifts">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="kicker">Loyalty Gifts</div>
+          <h2>常客限定周邊與收藏禮</h2>
+          <p>為高頻消費顧客提供兼具實用與收藏價值的黑金周邊，讓品牌陪伴延伸到日常生活。</p>
+        </div>
+      </div>
+      <div class="gallery-2">
+        <figure class="panel image-card">
+          <img src="images/image_018.webp" alt="常客限定品牌周邊贈禮展板" />
+          <figcaption class="cap">無金額版周邊贈禮展板，適用於會員制度、DM 與店內海報。</figcaption>
+        </figure>
+        <figure class="panel image-card">
+          
+          <img src="images/image_019.webp" alt="包裝與飲品展示" />
+          <figcaption class="cap">包裝、飲品與周邊可交互作為社群贈禮、會員獎勵與節慶限定活動素材。</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="kicker">Visit Us</div>
+          <h2>門市資訊</h2>
+          <p>歡迎走進拾光淬煉，在香檳金光影與咖啡香中，拾起屬於你的三分鐘微光。</p>
+        </div>
+      </div>
+      <div class="order-grid">
+        <div class="panel cta-box">
+          <h3>拾光淬煉・林口精品咖啡沙龍</h3>
+          <div class="line"><strong>地址</strong><span>新北市林口區粉寮路一段 101 號</span></div>
+          <div class="line"><strong>品牌標語</strong><span>在流逝的日常裡，為自己拾起三分鐘的微光。</span></div>
+          <div class="line"><strong>風格關鍵字</strong><span>黑金精品、西方美學、高級療癒感、咖啡沙龍</span></div>
+          <p class="muted">營業時間與聯絡方式可再依實際營運資訊補上。此版本先完整呈現品牌首頁結構與視覺方向。</p>
+          <div class="hero-actions" style="margin-top:18px">
+            <a class="btn gold" href="#order">立即訂購</a>
+            <a class="btn" href="#membership">查看會員禮遇</a>
+          </div>
+        </div>
+        <div class="panel image-card">
+          <img src="images/image_020.webp" alt="拾光淬煉網站視覺稿" />
+          <div class="cap">品牌首頁視覺示意：整合品牌故事、產品分類、人氣商品、門市資訊與訂購動線。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="order">
+    <div class="container">
+      <div class="panel cta-box">
+        <div class="kicker">Order Now</div>
+        <h3>將一杯美好，帶進你的日常</h3>
+        <p>線上訂購服務尚未開放。歡迎先探索五款招牌飲品與會員禮遇。</p>
+        <div class="hero-actions">
+          <a class="btn gold" href="#film" onclick="const a=document.createElement('a');a.href=document.querySelector('video source').src;a.download='Time_and_Temper.mp4';a.click();return false;">下載品牌影片</a>
+          <a class="btn" href="images/image_021.webp" download>下載會員禮遇圖</a>
+          <a class="btn" href="images/image_022.webp" download>下載包裝設計圖</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="panel footer-card">
+        <div>
+          <strong style="color:var(--gold-2)">拾光淬煉 TIME & TEMPER</strong><br>
+          <span>以時間淬煉風味，以微光收藏日常。</span>
+        </div>
+        <div>One-page Brand Website © Time & Temper</div>
+      </div>
+    </div>
+  </footer>
+<div class="mobile-bar"><a class="btn" href="#signature">招牌飲品</a><a class="btn" href="#membership">會員禮遇</a><a class="btn gold" href="#order">訂購資訊</a></div><script>const toggle=document.querySelector('.menu-toggle'),nav=document.querySelector('.nav-links');function closeMenu(){nav.classList.remove('open');toggle.setAttribute('aria-expanded','false')}toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open))});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});</script></body>
+</html>
